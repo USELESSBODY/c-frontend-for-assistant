@@ -1,0 +1,90 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<section class="hero-section d-flex flex-column align-items-center justify-content-center text-center text-white position-relative overflow-hidden">
+    <div class="animate__animated animate__fadeIn">
+        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown shadow-text">
+            👋 Welcome to <span class="text-gradient">.NET</span>
+        </h1>
+
+        <p class="lead mb-5 animate__animated animate__fadeInUp text-light-emphasis">
+            Build amazing web apps with <strong>ASP.NET Core</strong> — fast, secure, and cross-platform.
+        </p>
+
+        <a href="/About"
+   class="btn btn-neu btn-lg px-5 py-3">
+    📘 LET’S GO
+</a>
+
+    </div>
+
+    <!-- موج پایین -->
+    <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220">
+        <path fill="#411690ff" fill-opacity="1"
+              d="M0,160L60,144C120,128,240,96,360,96C480,96,600,128,720,149.3C840,171,960,181,1080,170.7C1200,160,1320,128,1380,112L1440,96V220H0Z"></path>
+    </svg>
+</section>
+
+<style>
+    /* گرادینت پس‌زمینه */
+    .hero-section {
+        background: radial-gradient(circle at 25% 25%, #a4508b 0%, #5f0a87 100%);
+        width: 100vw;
+        min-height: 100vh;
+        padding-top: 5rem;
+        background-attachment: fixed;
+        background-size: cover;
+    }
+
+    /* افکت موج پایین */
+    .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+    }
+
+    /* متن گرادینت */
+    .text-gradient {
+        background: linear-gradient(45deg, #4920c3ff, #2109dcff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* سایه ظریف متن */
+    .shadow-text {
+        text-shadow: 0 4px 20px rgba(255, 255, 255, 0.26);
+    }
+
+    /* افکت نور نرم برای دکمه */
+    .btn-neu {
+        background: linear-gradient(145deg, #8e2de2, #4a00e0);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        box-shadow: 8px 8px 20px rgba(74, 0, 224, 0.4),
+                    -8px -8px 20px rgba(142, 45, 226, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    .btn-neu:hover {
+        transform: translateY(-4px);
+        box-shadow: 12px 12px 25px rgba(74, 0, 224, 0.5),
+                    -12px -12px 25px rgba(142, 45, 226, 0.6);
+    }
+
+    .btn-neu:active {
+        transform: translateY(2px);
+        box-shadow: inset 4px 4px 10px rgba(74, 0, 224, 0.3),
+                    inset -4px -4px 10px rgba(142, 45, 226, 0.3);
+    }
+
+    /* رنگ نوشته‌ها */
+    .text-light-emphasis {
+        color: rgba(255, 255, 255, 0.85);
+    }
+</style>

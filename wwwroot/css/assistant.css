@@ -1,0 +1,130 @@
+/* --- بک‌گراند متحرک --- */
+body.assistant-page {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    background: linear-gradient(-45deg, #6a11cb, #2575fc, #c850c0, #4158d0);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- مرکز صفحه --- */
+.assistant-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* --- جعبه دستیار --- */
+.assistant-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    transition: all 0.4s ease;
+}
+
+/* --- عنوان انیمیشنی --- */
+.animate-title {
+    letter-spacing: 1px;
+    animation: floatTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatTitle {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-6px); }
+}
+
+/* --- فرم و ورودی با افکت --- */
+.input-box {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+    animation: fadeSlide 1.8s ease forwards;
+}
+
+.animate-text {
+    animation: fadeSlide 1.8s ease forwards;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- دکمه با گرادیان و نور pulsating --- */
+.btn-send {
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.btn-send:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px rgba(142, 45, 226, 0.8);
+}
+
+/* --- نور pulsating روی دکمه --- */
+.pulse-btn {
+    animation: pulseGlow 2.5s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 20px rgba(142,45,226,0.5); }
+    50% { box-shadow: 0 0 40px rgba(142,45,226,0.8); }
+    100% { box-shadow: 0 0 20px rgba(142,45,226,0.5); }
+}
+
+/* --- جعبه پاسخ --- */
+.response-box {
+    margin-top: 25px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* --- انیمیشن fade-in عمومی --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.7s; }
+.delay-4 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,203 @@
+@page
+@model MyWebApp.Pages.AboutModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="about-section d-flex flex-column align-items-center justify-content-center text-center text-white">
+    <div class="container fade-in">
+        <h1 class="display-4 fw-bold mb-4 text-gradient animate-title">🚀 About MyWebApp</h1>
+
+        <p class="lead mb-5 text-light-emphasis animate-text">
+            Welcome to <strong>MyWebApp</strong> — a powerful, modern platform built with <strong>ASP.NET Core</strong>.
+            <br />
+            We craft elegant, fast, and secure web experiences with cutting-edge technology and creativity.
+        </p>
+
+        <div class="row mt-4 g-4">
+            <div class="col-md-4">
+                <div class="info-card fade-in delay-1">
+                    <div class="icon">⚡</div>
+                    <h5>Blazing Speed</h5>
+                    <p>Experience lightning-fast performance powered by modern .NET Core optimization.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card fade-in delay-2">
+                    <div class="icon">🛡️</div>
+                    <h5>Enterprise-Grade Security</h5>
+                    <p>Advanced protection with authentication, authorization, and encrypted data flows.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card fade-in delay-3">
+                    <div class="icon">🌎</div>
+                    <h5>Universal Access</h5>
+                    <p>Built to run anywhere — from Windows and Linux to cloud and Docker containers.</p>
+                </div>
+            </div>
+        </div>
+
+        <a asp-page="/Index" class="btn btn-neu btn-lg px-5 py-3 mt-5 fade-in delay-4 pulse-btn">
+            <span class="arrow">⬅</span>
+            <span class="text">Back to Home</span>
+        </a>
+    </div>
+</section>
+
+<style>
+    /* --- Animated Gradient Background --- */
+    .about-section {
+        background: linear-gradient(-45deg, #6a11cb, #2575fc, #c850c0, #4158d0);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+        width: 100vw;
+        min-height: 100vh;
+        padding: 6rem 2rem 4rem;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @@keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* --- Text Styles --- */
+    .text-gradient {
+        background: linear-gradient(45deg, #ffcc70, #c850c0, #4158d0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .text-light-emphasis {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .animate-title {
+        letter-spacing: 1px;
+        animation: floatTitle 3s ease-in-out infinite alternate;
+    }
+
+    @@keyframes floatTitle {
+        from { transform: translateY(0px); }
+        to { transform: translateY(-6px); }
+    }
+
+    .animate-text {
+        animation: fadeSlide 1.8s ease forwards;
+    }
+
+    @@keyframes fadeSlide {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Info Cards --- */
+    .info-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        border-radius: 1.5rem;
+        padding: 2.2rem 1.6rem;
+        color: #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .info-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .info-card:hover::after {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    .info-card::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 70%);
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    .info-card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    /* --- Buttons --- */
+    .btn-neu {
+        background: linear-gradient(90deg, #8e2de2, #4a00e0);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 25px rgba(142, 45, 226, 0.5);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        overflow: hidden;
+        position: relative;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-neu:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 40px rgba(142, 45, 226, 0.8);
+    }
+
+    /* --- Animated Text + Arrow on Hover --- */
+    .btn-neu .arrow,
+    .btn-neu .text {
+        display: inline-block;
+        transition: transform 0.4s ease;
+    }
+
+    .btn-neu:hover .arrow {
+        transform: translateX(-8px);
+    }
+
+    .btn-neu:hover .text {
+        transform: translateX(-8px);
+    }
+
+    /* --- Button Glow Animation --- */
+    .pulse-btn {
+        animation: pulseGlow 2.5s infinite;
+    }
+
+    @@keyframes pulseGlow {
+        0% { box-shadow: 0 0 20px rgba(142,45,226,0.5); }
+        50% { box-shadow: 0 0 40px rgba(142,45,226,0.8); }
+        100% { box-shadow: 0 0 20px rgba(142,45,226,0.5); }
+    }
+
+    /* --- Fade-in Animations --- */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.5s; }
+    .delay-3 { animation-delay: 0.7s; }
+    .delay-4 { animation-delay: 0.9s; }
+
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>

@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- فونت و بدنه --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #1a1a1a;
+    color: white;
+}
+
+/* --- بخش About --- */
+.about-section {
+    background: radial-gradient(circle at top left, #8e2de2, #4a00e0 70%);
+    width: 100vw;
+    min-height: 100vh;
+    padding: 6rem 2rem 4rem;
+    background-attachment: fixed;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* افکت نور نرم در پس‌زمینه */
+.about-section::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -100px;
+    background: rgba(255, 255, 255, 0.15);
+    filter: blur(120px);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.about-section::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    bottom: -80px;
+    right: -80px;
+    background: rgba(255, 255, 255, 0.1);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- انیمیشن گرادیان عنوان --- */
+.text-gradient-animate {
+    background: linear-gradient(90deg, #ffcc70, #c850c0, #4158d0);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 5s infinite alternate;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+@keyframes gradientMove {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+/* --- متن توضیحات --- */
+.text-light-emphasis {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* --- کارت‌های ویژگی --- */
+.glass-card, .info-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    color: #fff;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover, .info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.info-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 70%);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.info-card:hover::after {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.info-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* --- دکمه برگشت --- */
+.btn-neu {
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 25px rgba(142, 45, 226, 0.6);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-neu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(142, 45, 226, 0.9);
+    background: linear-gradient(90deg, #9d50bb, #6a11cb);
+}
+
+/* --- فوتر شیشه‌ای --- */
+.footer-section {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    margin: 3rem auto 0;
+    max-width: 1200px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    animation-delay: 1s;
+}
+
+/* --- انیمیشن Fade-in عمومی --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.7s; }
+.delay-4 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,219 @@
+@page
+@model MyWebApp.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(-45deg, #8a00d4, #7e0843, #77255c, #4a0966);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Poppins", sans-serif;
+    padding:20px;
+    color:white;
+}
+
+@@keyframes gradientMove {
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+}
+
+/* کارت شیشه‌ای */
+.glass-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 32px rgba(31,38,135,0.37);
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.glass-card:hover { transform: scale(1.01); }
+
+/* دکمه‌ها */
+.btn-gradient {
+    background: linear-gradient(90deg, #d500f9, #ff4081);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #ff4081, #d500f9);
+    transform: scale(1.03);
+}
+
+/* فیلدها */
+.form-label { color: rgba(255,255,255,0.9); }
+.form-control {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius:8px;
+    padding:12px 14px;
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* دایره گربه */
+.cat-circle {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    animation: float 2s ease-in-out infinite;
+}
+
+@@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.cat { width:120px; height:120px; transition: transform .25s ease; }
+
+/* چشم‌ها */
+.eye-open { transition: opacity .18s ease; opacity:1; }
+.eye-line { transition: opacity .18s ease; opacity:0; stroke:#222; stroke-width:3; stroke-linecap:round; }
+
+.eye-left.eyes-closed { opacity:0; }
+.eye-left.eyes-closed + .eye-line { opacity:1; }
+
+.eye-right.eyes-closed { opacity:0; }
+.eye-right.eyes-closed + .eye-line { opacity:1; }
+
+/* دکمه Show Password بین Username و Password */
+.show-password-btn {
+    width: 100%;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #fff;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.helper { font-size:.9rem; color: rgba(255,255,255,0.7); text-align:center; margin-top:10px; }
+
+</style>
+
+<div class="glass-card">
+    <!-- گربه -->
+    <div class="cat-circle">
+        <svg class="cat" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img">
+            <g class="head">
+                <ellipse cx="60" cy="60" rx="48" ry="42" fill="#fce9d6"/>
+                <path d="M24 36 L12 14 L36 28 Z" fill="#fce9d6"/>
+                <path d="M96 36 L108 14 L84 28 Z" fill="#fce9d6"/>
+                <circle cx="60" cy="66" r="3" fill="#d96b6b"/>
+                <path d="M56 72 Q60 76 64 72" stroke="#b35" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <!-- چشم چپ -->
+                <g class="eye-left eye-open">
+                    <circle cx="44" cy="56" r="5"></circle>
+                </g>
+                <g class="eye-line" stroke="#222" stroke-width="3" fill="none">
+                    <path d="M38 56 Q44 52 50 56" />
+                </g>
+
+                <!-- چشم راست -->
+                <g class="eye-right eye-open">
+                    <circle cx="76" cy="56" r="5"></circle>
+                </g>
+                <g class="eye-line" stroke="#222" stroke-width="3" fill="none">
+                    <path d="M70 56 Q76 52 82 56" />
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- فرم ورود -->
+    <form id="loginForm" method="post" class="mb-2">
+        <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input id="username" name="username" class="form-control" />
+        </div>
+
+        <button type="button" class="show-password-btn" id="togglePassword">Show Password</button>
+
+        <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input id="password" name="password" type="password" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-gradient btn-lg w-100 mt-2">Log in</button>
+    </form>
+
+    <div class="helper">BUILT BY SMH</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function(){
+    const password = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePassword');
+    const eyeLeft = document.querySelector('.eye-left');
+    const eyeRight = document.querySelector('.eye-right');
+
+    let showPasswordActive = false;
+
+    // دکمه Show Password
+    toggleBtn.addEventListener('click', () => {
+        showPasswordActive = !showPasswordActive;
+        password.type = showPasswordActive ? 'text' : 'password';
+
+        if(showPasswordActive){
+            eyeLeft.classList.remove('eyes-closed');
+            eyeRight.classList.add('eyes-closed');
+            toggleBtn.textContent = 'Hide Password';
+        } else {
+            eyeLeft.classList.remove('eyes-closed');
+            eyeRight.classList.remove('eyes-closed');
+            toggleBtn.textContent = 'Show Password';
+        }
+    });
+
+    // هنگام تایپ Password
+    password.addEventListener('input', (e) => {
+        if(!showPasswordActive){
+            if(e.target.value.length > 0){
+                eyeLeft.classList.add('eyes-closed');
+                eyeRight.classList.add('eyes-closed');
+            } else {
+                eyeLeft.classList.remove('eyes-closed');
+                eyeRight.classList.remove('eyes-closed');
+            }
+        }
+    });
+
+    password.addEventListener('blur', () => {
+        if(!showPasswordActive){
+            eyeLeft.classList.remove('eyes-closed');
+            eyeRight.classList.remove('eyes-closed');
+        }
+    });
+})();
+</script>
